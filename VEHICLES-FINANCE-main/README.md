@@ -24,6 +24,10 @@ npm run dev:web     # http://localhost:5173
 
 Sign in as the seeded admin. A password change is forced at first login.
 
+## Deploying the web app to Vercel
+
+Set the Vercel project's Root Directory to the repository root (`.`), not `apps/web`, so Vercel installs from the root npm workspace and lockfile. The root `vercel.json` builds `@vfe/shared` before `@vfe/web`; the frontend build still runs TypeScript checks. Vercel serves the resulting `apps/web/dist` directory.
+
 ## Checks
 
 ```
