@@ -1,5 +1,5 @@
+
 {
   "installCommand": "npm ci",
-  "buildCommand": "npm run build -w @vfe/shared && npm run build -w @vfe/web",
-  "outputDirectory": "apps/web/dist"
+  "buildCommand": "npm run build -w @vfe/shared && npm run build -w @vfe/api"
 }
