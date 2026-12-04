@@ -1,0 +1,19 @@
+{
+  "name": "vehicle-finance-erp",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @vfe/api",
+    "dev:web": "npm run dev -w @vfe/web",
+    "build": "npm run build -w @vfe/shared && npm run build -w @vfe/api && npm run build -w @vfe/web",
+    "typecheck": "npm run build -w @vfe/shared && npm run typecheck -w @vfe/api && npm run typecheck -w @vfe/web",
+    "test": "npm run test -w @vfe/api",
+    "migrate": "npm run migrate -w @vfe/api",
+    "seed": "npm run seed -w @vfe/api",
+    "test:integration": "bash tests/run_all.sh"
+  }
+}

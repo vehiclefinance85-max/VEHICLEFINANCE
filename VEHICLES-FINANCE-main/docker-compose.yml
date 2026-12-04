@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: vf
+      POSTGRES_PASSWORD: vf_dev_password
+      POSTGRES_DB: vehicle_finance
+    ports:
+      - "5432:5432"
+    volumes:
+      - vf_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vf -d vehicle_finance"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  vf_pgdata:

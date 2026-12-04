@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-sm text-ink antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-navy-600 ring-offset-1;
+  }
+}
+
+/* Printing a receipt prints only the receipt, not the application around it. */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; max-width: none; border: 0; }
+  .no-print { display: none !important; }
+}
+
+/* Report print-outs: landscape, black on white, headings repeat on every page. */
+.print-sheet { display: none; }
+@page report { size: A4 landscape; margin: 12mm; }
+@media print {
+  .print-sheet { display: block; page: report; font-family: "Times New Roman", Times, serif; color: #000; font-size: 9pt; }
+  .print-sheet table { width: 100%; border-collapse: collapse; }
+  .print-sheet thead { display: table-header-group; }
+  .print-sheet tr { break-inside: avoid; }
+  .print-sheet th, .print-sheet td { border-bottom: 0.5pt solid #777; padding: 2pt 3pt; vertical-align: top; }
+  .print-sheet th { background: #e5e5e5; text-align: left; font-weight: bold; }
+  .print-sheet .num { text-align: right; white-space: nowrap; }
+  .print-sheet tfoot td { font-weight: bold; border-top: 1pt solid #000; }
+}
